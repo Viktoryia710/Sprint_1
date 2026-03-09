@@ -1,19 +1,19 @@
 class Tester:
 
-    def __init__(self, name, deadline):
+    def __init__(self, name):
         self.name=name
-        self.deadline = deadline
+        self.deadline = True
 
-    def work_hard(self):
+    def work_hard(self, deadline=True):
+        self.deadline = deadline
         if self.deadline:
             print(self.name, 'Что ж, еще часок поработаю!')
         else:
             print(self.name, 'Можно отдыхать')
         
 
-tester_1 = Tester(name='tester_1', deadline=False)
-tester_2 = Tester(name='tester_2',deadline=True )
+tester_1 = Tester(name='tester_1')
+tester_1.work_hard(deadline=False)
 
-
-tester_1.work_hard()
-tester_2.work_hard()
+tester_2 = Tester(name='tester_2')
+tester_2.work_hard(deadline=True)
